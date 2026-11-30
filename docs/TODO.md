@@ -42,6 +42,15 @@ BDE side done on branch `feature/scos-faqs-query-providers` (see CHANGELOG 1.2.0
 
 ## Open
 
+- [x] **Deploy 1.3.1** to 100up, GS, Armstrong, Daylesford (melv1) and BLC (host4), 2026-11-26/27. All active, 200.
+- [ ] **horseshoebendnursery, oneteamqld** (host4) have BDE 1.0 installed but are not in the .conf. Audit vs master, then enable (added 2026-11-27).
+- [ ] **host4 .conf still lists coastalnativesupply + paalgrant**: those are stale pre-move copies (live on melv1). Servers project to remove them from host4's SITES (added 2026-11-27).
+- [x] **Deploy master to 100up** on melv1: 1.3.1 (88223f0) deployed 2026-11-26, active, homepage 200. Do NOT deploy on host1, frozen rollback.
+- [x] **brighterwebsites.com.au** (host4) on 1.3.1 2026-11-30 after audit (029a99e + Element Studio bw_copy_text = repo). Stray `.bak` removed by --delete.
+- [ ] **Breakdance CSS cache after a CSS change:** deploy-wp does not regenerate it, so 1.3.1's margin did not show until `wp breakdance clear_cache` + LiteSpeed purge (done 2026-11-30 on BW, GS, Armstrong, Daylesford, BLC). Proposed: deploy-wp runs both after a BDE deploy. Owner: servers project.
+- [ ] **GS header Code Block declares `up_get_last_product_cookie()` without a `function_exists()` guard** (Site Header, post 30). After the cache rebuild one render fatalled (Cannot redeclare) and LiteSpeed cached the 500 for the homepage (~00:14-00:20 2026-11-30, fixed by purging the URL). Wrap it in `if ( ! function_exists(...) )`. Also: LiteSpeed should not cache 5xx (servers). Decider: Vanessa (added 2026-11-30).
+- [x] **CNS + cubewebservices** (melv1) on 1.3.1 (88223f0) 2026-11-30, homepages 200. Audited first: identical to 6f55487, additive changes, no CSS/twig change for CNS's elements. cubewebservices plugin is **inactive** (deploy-wp does not change activation; no BDE elements in use).
+- [ ] **paalgrant** (melv1): needs work before deploy (Vanessa, 2026-11-30). Audit: identical to 6f55487, uses SectionSimple x33 + Scos_*. Do not deploy until Vanessa says.
 - [ ] **Roll 1.2.1 out to the other enabled sites** (brighterwebsites, 100up, coastalnativesupply, paalgrant,
       cubewebservices). Deferred by Vanessa 2026-10-19. Dry-run each; brighterwebsites/100up predate 029a99e.
 - [ ] **Deploy payload ships `docs/` and `scripts/`.** `bd-brighter-elements.conf` has `EXCLUDE="README.md"` only.
@@ -49,8 +58,8 @@ BDE side done on branch `feature/scos-faqs-query-providers` (see CHANGELOG 1.2.0
 - [ ] **Retire `scripts/` deploy tooling.** `deploy.sh`, `deploy.ps1`, `deploy-plink.ps1`, `install-deploy-alias.ps1`,
       `ssh-agent-setup.ps1`, `enable-ssh-agent-admin.ps1`, `deploy.env.example` predate deploy-wp. Decider: Vanessa.
       Leaning: delete (deploy-wp is the only path), or keep the ssh-agent helpers if still used elsewhere.
-- [ ] **Audit + enable remaining sites** (pending in the .conf): mensfinanceadvice.com.au, ballaratlawncare.com.au,
-      daylesfordgardener.com.au, bodynurturemassage.com, oneteamqld.com.au. Diff installed copy vs master,
+- [ ] **Audit + enable remaining sites** (pending in the .conf): mensfinanceadvice.com.au, bodynurturemassage.com, oneteamqld.com.au
+      (BLC + Daylesford done 2026-11-25). Diff installed copy vs master,
       check postmeta/options for elements master would drop, then add to SITES. Needed before any "all sites" rollout.
 - [ ] **Add version headers** to elements without one: Accordion_Content_Extended, Definition, Definitions_Box,
       Description_Text, Extended_Wrapper, Scos_Breadcrumbs, Section_Simple, Summary, Text_Extended (on next edit).
