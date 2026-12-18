@@ -27,6 +27,12 @@
 }
 {% endif %}
 
+{% if design.stars.color_empty %}
+%%SELECTOR%% .bde-aggregate-review__star--empty .bde-aggregate-review__star-svg {
+    fill: {{ design.stars.color_empty }};
+}
+{% endif %}
+
 
 {% if design.text.business_name %}
 %%SELECTOR%% .bde-aggregate-review__score,

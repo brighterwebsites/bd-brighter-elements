@@ -1,4 +1,5 @@
 <?php
+// v1.1 | 2026-12-19 (Connected mode removed from the Mode dropdown; ssr.php still handles saved 'connected')
 // v1.0 | 2026-08-07
 //
 // The "Specific review" dropdown must build its items from Review_Picker_Options
@@ -262,7 +263,7 @@ class ScosReviewCard extends \Breakdance\Elements\Element
         "mode",
         "Mode",
         [],
-        ['type' => 'dropdown', 'layout' => 'vertical', 'description' => 'Post loop: drop inside a Breakdance loop querying bw_reviews. Specific: display one review anywhere. Connected: drop on a project single template to show every review linked to that project.', 'items' => [['text' => 'Post loop (dynamic)', 'value' => 'loop'], ['text' => 'Specific review', 'value' => 'specific'], ['text' => 'Connected to current project', 'value' => 'connected']]],
+        ['type' => 'dropdown', 'layout' => 'vertical', 'description' => 'Post loop: drop inside a Breakdance loop querying bw_reviews. Specific: display one review anywhere.', 'items' => [['text' => 'Post loop (dynamic)', 'value' => 'loop'], ['text' => 'Specific review', 'value' => 'specific']]],
         false,
         false,
         [],

@@ -1,4 +1,5 @@
 <?php
+// v1.2 | 2026-12-19 (empty star colour control)
 // v1.1 | 2026-06-20
 //
 // SCOS Aggregate Review — displays aggregate rating widget for bw_reviews.
@@ -167,6 +168,15 @@ class ScosAggregateReview extends \Breakdance\Elements\Element {
                     c(
                         'color_filled',
                         'Star Color',
+                        [],
+                        [ 'type' => 'color', 'layout' => 'inline' ],
+                        false,
+                        false,
+                        [],
+                    ),
+                    c(
+                        'color_empty',
+                        'Empty Star Color',
                         [],
                         [ 'type' => 'color', 'layout' => 'inline' ],
                         false,

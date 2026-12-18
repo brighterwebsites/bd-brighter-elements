@@ -1,4 +1,5 @@
 <?php
+// v1.1 | 2026-12-19 (screen-reader announcement via role=status; dropped unused data-copy read)
 // v1.0 | 2026-11-25
 
 namespace BreakdanceCustomElements;
@@ -127,10 +128,23 @@ class Bwcopytext extends \Breakdance\Elements\Element
     {
         return ['0' =>  ['inlineScripts' => ['if (window.bwCopyInit) return; window.bwCopyInit = true;
 (() => {
+  let status;
+  const announce = msg => {
+    if (!status) {
+      status = document.createElement(\'span\');
+      status.className = \'bw-copy-status\';
+      status.setAttribute(\'role\', \'status\');
+      status.setAttribute(\'aria-live\', \'polite\');
+      document.body.appendChild(status);
+    }
+    status.textContent = \'\';
+    setTimeout(() => { status.textContent = msg; }, 50);
+  };
   const copy = el => {
-    const text = el.dataset.copy || el.innerText.trim();
+    const text = el.innerText.trim();
     navigator.clipboard.writeText(text).then(() => {
       el.classList.add(\'is-copied\');
+      announce(\'Copied to clipboard\');
       setTimeout(() => el.classList.remove(\'is-copied\'), 1800);
     });
   };
