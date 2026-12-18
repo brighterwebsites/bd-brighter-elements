@@ -15,7 +15,7 @@ Placeholders only (see commit 26a99f7).
 | `includes/class-*-picker-options.php` | Namespace `BrighterElements`. Dropdown option providers for element controls (FAQ, review, platform). Logic kept out of `element.php` so REST / WP-CLI / MCP can reuse it. |
 | `macros/`, `presets/` | Registered but empty (`.gitkeep`). The form macros/presets were untracked in 39550f2. |
 | `scripts/` | **Legacy** deploy scripts. Not the deploy path any more, see Deploy. |
-| `docs/` | `CHANGELOG.md` (releases), `TODO.md`, `decisions.md`, `work-log.md`. |
+| `docs/` | `CHANGELOG.md` (releases), `TODO.md`, `decisions.md`. Generic only: no client names, hosts, per-site rollout status or work log (public repo, and `docs/` ships to sites). |
 | `.github/workflows/version-check.yml` | CI: version bump + changelog required on PRs that change shipped code. |
 | `.cursor/rules/` | Cursor rules (ways of working, dev-notes capture). This file is the Claude source; keep the two consistent. |
 
@@ -98,5 +98,6 @@ ssh <alias> 'deploy-wp bd-brighter-elements master --only <domain> --yes'
 ## Git
 
 - Default branch `master`. Work on a branch, PR into master. Commit only when asked (`/wrap` excepted).
-- History lives in `docs/work-log.md` and `docs/decisions.md`; live status lives on the board card
+- Generic decisions live in `docs/decisions.md`. Per-site rollout status, client issues and the work log live in the
+  private servers repo (`docs/bde-ops-notes.md`); live status lives on the board card
   (`~/.claude/board/bd-brighter-elements.md`).
