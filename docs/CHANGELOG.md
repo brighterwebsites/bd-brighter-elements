@@ -8,6 +8,26 @@ The release number is the `Version:` header in `plugin.php` (mirrored in `BDE_VE
 Every PR into master that touches `plugin.php`, `elements/` or `includes/` bumps the version and adds an entry
 here under a `## <version> — <date>` heading. CI (`.github/workflows/version-check.yml`) enforces both.
 
+## 1.4.0 — 2026-12-19
+
+Legacy element fixes from the BDE audit (SCOS #367). No classes renamed, no property paths changed.
+
+- `Scos_Aggregate_Review`: new **Empty Star Color** control (`design.stars.color_empty`). Default stays `#d8d8d8`.
+- `Scos_Breadcrumbs`: removed the typography macro printed outside any selector (invalid CSS). The **Links** Color and
+  Hover Color controls now apply (they were never read). Builder placeholder when SCOS breadcrumbs aren't available.
+- `Scos_Tldr`: builder placeholder when the `[tldr]` shortcode isn't available (SCOS off). Front end still prints nothing.
+- `Scos_Review_Card`: container padding, borders and margin were output twice; now once. `simpleLayout` now applies to
+  the card only (was wrapper + card). "Connected" removed from the Mode dropdown (never implemented); saved
+  `connected` instances keep the builder placeholder.
+- `Text_Extended`, `Definition`, `Summary`, `Description_Text`: removed `default.css` rules on `.breakdance .bde-text`.
+  They leaked onto Breakdance core Text elements (at higher specificity than site selectors). Core Text's own default CSS
+  is identical, so Text_Extended looks the same. Class `bde-text` kept: renaming breaks saved pages.
+- `Description_Text`: `<dt>` was closed with `</td>`.
+- `Bw_copy_text`: "Copied to clipboard" is announced to screen readers via a shared `role="status"` live region.
+  Dropped the unused `data-copy` read and the empty, invalid `.%%SELECTOR%%` rule in css.twig.
+
+After deploying: `wp breakdance clear_cache` and purge LiteSpeed (Breakdance caches default CSS per post).
+
 ## 1.3.1 — 2026-11-25
 
 - `Bw_copy_text`: `::before` "Click to Copy!" label gets `margin-right: 5px` so it no longer butts against the text.

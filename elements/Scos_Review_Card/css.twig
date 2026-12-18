@@ -1,10 +1,4 @@
-%%SELECTOR%% {
-    {{ macros.spacing_margin_y(design.spacing) }}
-    {{ macros.spacing_padding_all(design.container.padding) }}
-    {{ macros.borders(design.container.borders) }}
-   
-}
-
+{# v1.1 | 2026-12-19: container rules output once; simpleLayout on the card only (was wrapper + card) #}
 %%SELECTOR%% {
   width: {{ design.container.width.style }};
   min-height: {{ design.container.min_height.style }};
@@ -12,10 +6,6 @@
   {{ macros.spacing_padding_all(design.container.padding) }}
   {{ macros.borders(design.container.borders) }}
   {{ macros.spacing_margin_y(design.spacing) }}
-  {{ macros.simpleLayout(design.layout, breakpoint) }}
-
- 
-
 }
 
 %%SELECTOR%% .bde-review-card {

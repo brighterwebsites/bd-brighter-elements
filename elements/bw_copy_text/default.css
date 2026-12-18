@@ -33,3 +33,16 @@
 .bw-copy.is-copied::after {
   opacity: 1;
 }
+
+/* v1.1 | 2026-12-19: live region for the "Copied" announcement (created by the inline script) */
+.bw-copy-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

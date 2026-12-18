@@ -13,8 +13,6 @@
   %%SELECTOR%% .bw-breadcrumbs li a {
     color: var(--bde-background-color);
   }
-{% else %}
-  {{ macros.typography(design.typography, globalSettings) }}
 {% endif %}
 
 {% if design.typography %}
@@ -24,6 +22,19 @@
   }
  %%SELECTOR%% .bw-breadcrumbs li a:hover {
           {{ macros.typographyWithHoverableColorAndEffects(design.typography) }}
+  }
+{% endif %}
+
+{% if design.links.color %}
+  %%SELECTOR%% .bw-breadcrumbs li a {
+    color: {{ design.links.color }};
+  }
+{% endif %}
+
+{% if design.links.color_hover %}
+  %%SELECTOR%% .bw-breadcrumbs li a:hover,
+  %%SELECTOR%% .bw-breadcrumbs li a:focus-visible {
+    color: {{ design.links.color_hover }};
   }
 {% endif %}
 
