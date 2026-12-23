@@ -50,3 +50,11 @@ existing selectors keep working. Minimal default styling; per-site styling via B
 ## 2026-12-19 — Ops notes and work log moved out of the public repo
 Per-site rollout status, client issues and the billing work log were in `docs/`, which is public and ships to every
 client site. Moved to the private servers repo; history rewritten to remove them.
+
+## 2026-12-23 — Markup fixes for SCOS-rendered elements go in SCOS
+Context: Lighthouse flagged "Image elements do not have explicit width and height" on the platform logo in
+`Scos_Review_Card` and `Scos_Aggregate_Review`. Neither element outputs an `<img>`: the markup comes from the SCOS
+renderers. Platform logos are SVG, which have no stored dimensions, so `wp_get_attachment_image()` emitted none.
+Decision: fixed in SCOS (PR #354, `Platform_Logo` helper reads the size from the SVG root tag), no BDE change or
+version bump. BDE CSS already sets the logo height (`height: auto`), so the attributes do not change the display size.
+Why: one fix covers every consumer of the renderers (shortcodes, project reviews), not just the Breakdance elements.
